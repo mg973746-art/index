@@ -1,0 +1,319 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;direction:rtl;font-family:var(--font-sans)}
+.shell{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px;max-width:380px}
+.screen{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);overflow:hidden;min-height:560px}
+.nav-header{background:#1a5c38;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{width:34px;height:34px;background:rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-title{color:#fff;font-size:15px;font-weight:500}
+.nav-sub{color:rgba(255,255,255,0.7);font-size:11px}
+.nav-bell{margin-right:auto;color:#fff;font-size:20px;position:relative}
+.notif{position:absolute;top:-4px;left:-4px;background:#e24b4a;color:#fff;font-size:9px;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tabs{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);overflow-x:auto}
+.tab{flex-shrink:0;padding:9px 10px;font-size:11px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.active{color:#1a5c38;border-bottom-color:#1a5c38;font-weight:500}
+.content{padding:12px}
+.section-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ncr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.ncr-card{border-radius:var(--border-radius-md);padding:11px 10px;border:0.5px solid;cursor:pointer;transition:transform .15s}
+.ncr-card:active{transform:scale(.97)}
+.ncr-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:7px}
+.ncr-label{font-size:12px;font-weight:500;margin-bottom:2px}
+.ncr-count{font-size:11px}
+.ncr-urgent{background:#fcebeb;border-color:#e24b4a}.ncr-urgent .ncr-icon{background:#f7c1c1}.ncr-urgent .ncr-label{color:#501313}.ncr-urgent .ncr-count{color:#a32d2d}
+.ncr-open{background:#fff7ed;border-color:#f0a030}.ncr-open .ncr-icon{background:#faeeda}.ncr-open .ncr-label{color:#854f0b}.ncr-open .ncr-count{color:#ba7517}
+.ncr-prog{background:#e6f1fb;border-color:#378add}.ncr-prog .ncr-icon{background:#b5d4f4}.ncr-prog .ncr-label{color:#0c447c}.ncr-prog .ncr-count{color:#185fa5}
+.ncr-closed{background:#eaf3de;border-color:#639922}.ncr-closed .ncr-icon{background:#c0dd97}.ncr-closed .ncr-label{color:#274d09}.ncr-closed .ncr-count{color:#3b6d11}
+.rem-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);padding:10px 12px;display:flex;align-items:flex-start;gap:10px;margin-bottom:7px}
+.rem-dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.rem-body{flex:1}
+.rem-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.rem-meta{font-size:11px;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px}
+.rbadge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;flex-shrink:0}
+.rb-red{background:#fcebeb;color:#a32d2d}
+.rb-amb{background:#faeeda;color:#854f0b}
+.rb-grn{background:#eaf3de;color:#3b6d11}
+
+/* بطاقات الروابط السريعة */
+.quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ql-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);padding:12px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;transition:transform .15s;text-decoration:none}
+.ql-card:active{transform:scale(.97)}
+.ql-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.ql-label{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.ql-sub{font-size:10px;color:var(--color-text-secondary)}
+
+/* بانر الوادي */
+.wadi-banner{border-radius:var(--border-radius-lg);padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:14px;background:#0a3d62;border:none;width:100%;text-align:right;text-decoration:none}
+.wadi-icon-wrap{width:44px;height:44px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wadi-text{flex:1}
+.wadi-title{color:#fff;font-size:14px;font-weight:500;margin-bottom:2px}
+.wadi-sub{color:rgba(255,255,255,0.65);font-size:11px}
+
+/* بانر المكتبة */
+.lib-banner{background:#1a5c38;border-radius:var(--border-radius-lg);padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:14px;border:none;width:100%;text-align:right;text-decoration:none}
+.lib-icon-wrap{width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.bottom-nav{display:flex;border-top:0.5px solid var(--color-border-tertiary);padding:8px 0 4px;background:var(--color-background-primary)}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--color-text-secondary);cursor:pointer}
+.bnav-item.active{color:#1a5c38}
+.bnav-item i{font-size:19px}
+.fab{position:relative;bottom:18px;width:46px;height:46px;background:#1a5c38;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;cursor:pointer;flex-shrink:0}
+
+/* شاشة الوادي */
+.portal-screen{padding:16px}
+.portal-header{text-align:center;padding:16px 0 20px}
+.portal-logo{width:64px;height:64px;background:#0a3d62;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.portal-name{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.portal-desc{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
+.portal-open-btn{width:100%;padding:13px;background:#0a3d62;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;text-decoration:none}
+.portal-features{display:flex;flex-direction:column;gap:8px}
+.pf-row{display:flex;align-items:center;gap:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.pf-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pf-label{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.pf-sub{font-size:11px;color:var(--color-text-secondary)}
+.back-btn{width:100%;padding:10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;font-size:13px;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-sans);margin-top:12px}
+</style>
+
+<div class="shell">
+<div class="screen">
+
+  <div class="nav-header">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6L12 2z" fill="white" opacity="0.9"/>
+        <path d="M9 12l2 2 4-4" stroke="#1a5c38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-title">SafetyPro</div>
+      <div class="nav-sub">الصحة والسلامة المهنية</div>
+    </div>
+    <div class="nav-bell" style="margin-right:auto">
+      <i class="ti ti-bell" aria-hidden="true"></i>
+      <div class="notif">3</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showMain(this,'home')">الرئيسية</div>
+    <div class="tab" onclick="showMain(this,'reminders')">التذكيرات</div>
+    <div class="tab" onclick="showMain(this,'ncr')">NCR</div>
+    <div class="tab" onclick="showMain(this,'camera')"><i class="ti ti-camera" style="font-size:13px" aria-hidden="true"></i> تصوير</div>
+    <div class="tab" onclick="showMain(this,'wadi')">بوابة الوادي</div>
+  </div>
+
+  <!-- الرئيسية -->
+  <div id="pg-home" class="content">
+
+    <!-- بانر بوابة الوادي -->
+    <a class="wadi-banner" href="https://utilityhub.wadigroup.com.eg/login" target="_blank">
+      <div class="wadi-icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="4" stroke="white" stroke-width="1.8"/>
+          <path d="M3 9h18M9 9v12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="6" cy="6" r="1" fill="white"/>
+        </svg>
+      </div>
+      <div class="wadi-text">
+        <div class="wadi-title">بوابة مجموعة الوادي</div>
+        <div class="wadi-sub">Wadi Group · Utility Hub</div>
+      </div>
+      <i class="ti ti-external-link" style="color:rgba(255,255,255,0.6);font-size:17px" aria-hidden="true"></i>
+    </a>
+
+    <!-- بانر مكتبة السلامة -->
+    <a class="lib-banner" href="https://drive.google.com/drive/folders/1S8g4X_OngiMCeE8bIEqTxMvXw01_bmNV" target="_blank">
+      <div class="lib-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="white" stroke-width="1.8"/>
+          <path d="M8 7h8M8 11h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wadi-text">
+        <div class="wadi-title">مكتبة السلامة</div>
+        <div class="wadi-sub">وثائق · إرشادات · معايير HSE</div>
+      </div>
+      <i class="ti ti-external-link" style="color:rgba(255,255,255,0.6);font-size:17px" aria-hidden="true"></i>
+    </a>
+
+    <div class="section-title">
+      <i class="ti ti-clipboard-list" style="color:#1a5c38" aria-hidden="true"></i>
+      حالات NCR
+    </div>
+    <div class="ncr-grid">
+      <div class="ncr-card ncr-urgent">
+        <div class="ncr-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e24b4a" stroke-width="2"/><path d="M12 7v5M12 16h.01" stroke="#e24b4a" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="ncr-label">عاجل</div><div class="ncr-count">5 حالات</div>
+      </div>
+      <div class="ncr-card ncr-open">
+        <div class="ncr-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#ba7517" stroke-width="2"/><path d="M8 12h8M8 8h5M8 16h3" stroke="#ba7517" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="ncr-label">مفتوح</div><div class="ncr-count">12 حالة</div>
+      </div>
+      <div class="ncr-card ncr-prog">
+        <div class="ncr-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#185fa5" stroke-width="2" stroke-dasharray="3 1"/><path d="M12 8v4l3 2" stroke="#185fa5" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="ncr-label">قيد التنفيذ</div><div class="ncr-count">8 حالات</div>
+      </div>
+      <div class="ncr-card ncr-closed">
+        <div class="ncr-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3b6d11" stroke-width="2"/><path d="M8 12l3 3 5-5" stroke="#3b6d11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ncr-label">مغلق</div><div class="ncr-count">34 حالة</div>
+      </div>
+    </div>
+
+    <div class="section-title"><i class="ti ti-bell-ringing" style="color:#1a5c38" aria-hidden="true"></i> تذكيرات اليوم</div>
+    <div class="rem-item">
+      <div class="rem-dot" style="background:#e24b4a"></div>
+      <div class="rem-body"><div class="rem-title">متابعة NCR-2024-045</div><div class="rem-meta"><i class="ti ti-clock" style="font-size:12px"></i> كان مقرراً أمس</div></div>
+      <span class="rbadge rb-red">متأخر</span>
+    </div>
+    <div class="rem-item">
+      <div class="rem-dot" style="background:#ba7517"></div>
+      <div class="rem-body"><div class="rem-title">تفتيش معدات الحماية</div><div class="rem-meta"><i class="ti ti-clock" style="font-size:12px"></i> اليوم 2:00 م</div></div>
+      <span class="rbadge rb-amb">اليوم</span>
+    </div>
+    <div class="rem-item">
+      <div class="rem-dot" style="background:#3b6d11"></div>
+      <div class="rem-body"><div class="rem-title">اجتماع لجنة السلامة</div><div class="rem-meta"><i class="ti ti-clock" style="font-size:12px"></i> غداً 10:00 ص</div></div>
+      <span class="rbadge rb-grn">قادم</span>
+    </div>
+  </div>
+
+  <!-- تذكيرات -->
+  <div id="pg-reminders" class="content" style="display:none">
+    <div class="section-title"><i class="ti ti-bell" style="color:#1a5c38" aria-hidden="true"></i> جميع التذكيرات</div>
+    <div class="rem-item"><div class="rem-dot" style="background:#e24b4a"></div><div class="rem-body"><div class="rem-title">متابعة NCR-2024-045</div><div class="rem-meta"><i class="ti ti-calendar" style="font-size:12px"></i> 10 مايو</div></div><span class="rbadge rb-red">متأخر</span></div>
+    <div class="rem-item"><div class="rem-dot" style="background:#ba7517"></div><div class="rem-body"><div class="rem-title">تفتيش معدات الحماية الشخصية</div><div class="rem-meta"><i class="ti ti-calendar" style="font-size:12px"></i> اليوم 2:00 م</div></div><span class="rbadge rb-amb">اليوم</span></div>
+    <div class="rem-item"><div class="rem-dot" style="background:#3b6d11"></div><div class="rem-body"><div class="rem-title">اجتماع لجنة السلامة الشهري</div><div class="rem-meta"><i class="ti ti-calendar" style="font-size:12px"></i> غداً 10:00 ص</div></div><span class="rbadge rb-grn">قادم</span></div>
+    <div class="rem-item"><div class="rem-dot" style="background:#3b6d11"></div><div class="rem-body"><div class="rem-title">تجديد شهادة مدرب السلامة</div><div class="rem-meta"><i class="ti ti-calendar" style="font-size:12px"></i> 20 مايو</div></div><span class="rbadge rb-grn">قادم</span></div>
+    <button style="width:100%;padding:10px;border-radius:var(--border-radius-md);border:0.5px dashed var(--color-border-secondary);background:transparent;color:#1a5c38;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-family:var(--font-sans)"><i class="ti ti-plus" aria-hidden="true"></i> إضافة تذكير</button>
+  </div>
+
+  <!-- NCR -->
+  <div id="pg-ncr" class="content" style="display:none">
+    <div class="section-title"><i class="ti ti-file-alert" style="color:#1a5c38" aria-hidden="true"></i> سجل NCR</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid #f0a030;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
+        <div style="background:#faeeda;border-radius:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#ba7517" stroke-width="2"/><path d="M8 12h8M8 8h5M8 16h3" stroke="#ba7517" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">NCR-2024-045</div><div style="font-size:11px;color:var(--color-text-secondary);margin:2px 0">عدم ارتداء خوذة الحماية · المستودع B</div><div style="font-size:11px;color:#ba7517">مفتوح · أحمد محمد</div></div>
+        <span class="rbadge rb-red">متأخر</span>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid #e24b4a;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
+        <div style="background:#f7c1c1;border-radius:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e24b4a" stroke-width="2"/><path d="M12 7v5M12 16h.01" stroke="#e24b4a" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">NCR-2024-052</div><div style="font-size:11px;color:var(--color-text-secondary);margin:2px 0">تسرب كيميائي · خط الإنتاج 3</div><div style="font-size:11px;color:#a32d2d">عاجل · سارة عبدالله</div></div>
+        <span class="rbadge rb-red">عاجل</span>
+      </div>
+    </div>
+    <button style="width:100%;padding:10px;border-radius:var(--border-radius-md);border:0.5px dashed var(--color-border-secondary);background:transparent;color:#1a5c38;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-family:var(--font-sans)"><i class="ti ti-plus" aria-hidden="true"></i> رفع بلاغ NCR</button>
+  </div>
+
+  <!-- كاميرا (مختصر) -->
+  <div id="pg-camera" class="content" style="display:none">
+    <div style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="ti ti-camera" style="color:#1a5c38;font-size:18px" aria-hidden="true"></i> تصوير مخالفة NCR</div>
+    <div style="background:var(--color-background-secondary);border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;margin-bottom:12px" onclick="document.getElementById('camFile').click()">
+      <i class="ti ti-camera" style="font-size:44px;color:var(--color-text-secondary)" aria-hidden="true"></i>
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">اضغط للتصوير</div>
+      <div style="font-size:11px;color:var(--color-text-secondary)">التقط صورة المخالفة لإنشاء تقرير</div>
+    </div>
+    <input type="file" id="camFile" accept="image/*" capture="environment" style="display:none" onchange="previewCam(event)">
+    <div id="camPreviewBox" style="display:none;margin-bottom:12px">
+      <img id="camPreviewImg" src="" style="width:100%;height:160px;object-fit:cover;border-radius:var(--border-radius-lg);border:1.5px solid #1a5c38">
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button style="flex:1;padding:10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;font-size:12px;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:5px" onclick="document.getElementById('camFile').click()"><i class="ti ti-camera" aria-hidden="true"></i> كاميرا</button>
+      <button style="flex:1;padding:10px;border-radius:var(--border-radius-md);background:#1a5c38;border:none;color:#fff;font-size:12px;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:5px" onclick="sendPrompt('ابدأ معي خطوات إنشاء تقرير NCR بالصورة')"><i class="ti ti-file-plus" aria-hidden="true"></i> إنشاء تقرير ↗</button>
+    </div>
+    <div style="background:#e6f1fb;border-radius:var(--border-radius-md);padding:10px 12px;display:flex;gap:8px;align-items:flex-start">
+      <i class="ti ti-info-circle" style="color:#185fa5;font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i>
+      <div style="font-size:12px;color:#0c447c">تأكد من وضوح الصورة وإظهار المخالفة بشكل كامل.</div>
+    </div>
+  </div>
+
+  <!-- بوابة الوادي -->
+  <div id="pg-wadi" style="display:none">
+    <div class="portal-screen">
+      <div class="portal-header">
+        <div class="portal-logo">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="4" stroke="white" stroke-width="1.8"/>
+            <path d="M3 9h18M9 9v12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="6" cy="6" r="1.2" fill="white"/>
+          </svg>
+        </div>
+        <div class="portal-name">بوابة مجموعة الوادي</div>
+        <div class="portal-desc">Wadi Group · Utility Hub Portal</div>
+      </div>
+
+      <a href="https://utilityhub.wadigroup.com.eg/login" target="_blank" class="portal-open-btn">
+        <i class="ti ti-login" style="font-size:16px" aria-hidden="true"></i>
+        تسجيل الدخول للبوابة
+        <i class="ti ti-external-link" style="font-size:14px;opacity:.7" aria-hidden="true"></i>
+      </a>
+
+      <div class="portal-features">
+        <div class="pf-row">
+          <div class="pf-icon" style="background:#e6f1fb"><i class="ti ti-report-analytics" style="color:#185fa5;font-size:16px" aria-hidden="true"></i></div>
+          <div><div class="pf-label">تقارير السلامة</div><div class="pf-sub">متابعة وتحليل بيانات HSE</div></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-icon" style="background:#eaf3de"><i class="ti ti-users" style="color:#3b6d11;font-size:16px" aria-hidden="true"></i></div>
+          <div><div class="pf-label">إدارة الفرق</div><div class="pf-sub">صلاحيات وأدوار المستخدمين</div></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-icon" style="background:#faeeda"><i class="ti ti-clipboard-check" style="color:#854f0b;font-size:16px" aria-hidden="true"></i></div>
+          <div><div class="pf-label">قوائم التحقق</div><div class="pf-sub">Checklists وعمليات التدقيق</div></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-icon" style="background:#fcebeb"><i class="ti ti-bell" style="color:#a32d2d;font-size:16px" aria-hidden="true"></i></div>
+          <div><div class="pf-label">الإشعارات والتنبيهات</div><div class="pf-sub">تنبيهات الحوادث والمخالفات</div></div>
+        </div>
+      </div>
+
+      <button class="back-btn" onclick="showMain(null,'home')">
+        <i class="ti ti-arrow-right" aria-hidden="true"></i> العودة للرئيسية
+      </button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="bnav-item active" id="bn-home" onclick="showMain(null,'home')"><i class="ti ti-home" aria-hidden="true"></i>الرئيسية</div>
+    <div class="bnav-item" id="bn-ncr" onclick="showMain(null,'ncr')"><i class="ti ti-file-alert" aria-hidden="true"></i>NCR</div>
+    <div class="bnav-item" style="flex-basis:46px">
+      <div class="fab" onclick="showMain(null,'camera')"><i class="ti ti-camera" aria-hidden="true"></i></div>
+    </div>
+    <div class="bnav-item" id="bn-wadi" onclick="showMain(null,'wadi')"><i class="ti ti-building" aria-hidden="true"></i>الوادي</div>
+    <div class="bnav-item" id="bn-lib" onclick="window.open('https://drive.google.com/drive/folders/1S8g4X_OngiMCeE8bIEqTxMvXw01_bmNV','_blank')"><i class="ti ti-books" aria-hidden="true"></i>المكتبة</div>
+  </div>
+
+</div>
+</div>
+
+<script>
+var pages = ['home','reminders','ncr','camera','wadi'];
+
+function showMain(tabEl, id) {
+  pages.forEach(function(p){
+    var el = document.getElementById('pg-'+p);
+    if(el) el.style.display = 'none';
+  });
+  var target = document.getElementById('pg-'+id);
+  if(target) target.style.display = 'block';
+
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  if(tabEl) tabEl.classList.add('active');
+
+  document.querySelectorAll('.bnav-item').forEach(function(b){ b.classList.remove('active'); });
+  var bn = document.getElementById('bn-'+id);
+  if(bn) bn.classList.add('active');
+}
+
+function previewCam(e) {
+  var file = e.target.files[0];
+  if(!file) return;
+  var r = new FileReader();
+  r.onload = function(ev){
+    document.getElementById('camPreviewImg').src = ev.target.result;
+    document.getElementById('camPreviewBox').style.display = 'block';
+  };
+  r.readAsDataURL(file);
+}
+</script>
